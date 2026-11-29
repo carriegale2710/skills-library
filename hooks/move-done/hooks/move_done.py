@@ -12,12 +12,27 @@ import os
 import pathlib
 import re
 import sys
+import tempfile
 
 ROOT = pathlib.Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 TODO = ROOT / "TODO.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 TITLE = "# Changelog"
 TICKED = re.compile(r"^(\s*)[-*] \[[xX]\] ")
+
+
+def write_atomic(path, text):
+    """Write via temp file in the same dir, then replace, so a failed write leaves `path` intact."""
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        if path.exists():
+            os.chmod(tmp, path.stat().st_mode & 0o7777)
+        os.replace(tmp, path)
+    except BaseException:
+        os.unlink(tmp)
+        raise
 
 
 def indent(line):
@@ -65,31 +80,36 @@ def add_to_changelog(done):
         if at > 0 and lines[at - 1].strip():
             block = [""] + block
         lines[at:at] = block
-    CHANGELOG.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    write_atomic(CHANGELOG, "\n".join(lines).rstrip() + "\n")
 
 
 def edited_todo():
+    """Return the edited root todo file (basename matched case-insensitively), else None."""
     try:
         path = json.loads(sys.stdin.read())["tool_input"]["file_path"]
     except (ValueError, KeyError, TypeError):
-        return False
+        return None
+    full = pathlib.Path(os.path.abspath(ROOT / str(path)))
     same = lambda p: os.path.normcase(os.path.abspath(p))
-    return same(ROOT / str(path)) == same(TODO)
+    if same(full.parent) == same(ROOT) and full.name.casefold() == TODO.name.casefold():
+        return full
+    return None
 
 
 def main():
-    if not edited_todo() or not TODO.exists():
+    todo = edited_todo()
+    if not todo or not todo.exists():
         return
-    text = TODO.read_text(encoding="utf-8")
+    text = todo.read_text(encoding="utf-8")
     keep, done = split_todo(text.splitlines())
     if not done:
         return
     # TODO first: if it fails nothing changed; if CHANGELOG fails, put TODO back.
-    TODO.write_text("\n".join(keep) + "\n", encoding="utf-8")
+    write_atomic(todo, "\n".join(keep) + "\n")
     try:
         add_to_changelog(done)
     except BaseException:
-        TODO.write_text(text, encoding="utf-8")
+        write_atomic(todo, text)
         raise
 
 
