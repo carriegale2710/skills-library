@@ -7,12 +7,18 @@ Does nothing if TODO.md is missing or no line is ticked, so it is safe to run on
 As a PostToolUse hook it only acts when the edited file (stdin JSON `tool_input.file_path`) is the root TODO.md.
 """
 import datetime
+import hashlib
 import json
 import os
 import pathlib
 import re
 import sys
 import tempfile
+
+try:
+    import fcntl
+except ImportError:  # no flock (Windows): run unlocked
+    fcntl = None
 
 ROOT = pathlib.Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 TODO = ROOT / "TODO.md"
@@ -36,6 +42,8 @@ def write_atomic(path, text):
 
 
 def indent(line):
+    """Leading whitespace in columns (tab stops of 4, as in Markdown)."""
+    line = line.expandtabs(4)
     return len(line) - len(line.lstrip())
 
 
@@ -48,7 +56,7 @@ def split_todo(lines):
             keep.append(lines[i])
             i += 1
             continue
-        level = len(m.group(1))
+        level = indent(m.group(1) + "x")
         done.append(lines[i])
         i += 1
         while i < len(lines):
@@ -100,17 +108,27 @@ def main():
     todo = edited_todo()
     if not todo or not todo.exists():
         return
-    text = todo.read_text(encoding="utf-8")
-    keep, done = split_todo(text.splitlines())
-    if not done:
-        return
-    # TODO first: if it fails nothing changed; if CHANGELOG fails, put TODO back.
-    write_atomic(todo, "\n".join(keep) + "\n")
+    # One lock across the TODO read -> CHANGELOG write, so parallel hook runs cannot drop a task.
+    lock = None
+    if fcntl:
+        name = "move_done-" + hashlib.sha1(str(ROOT).encode()).hexdigest()[:16] + ".lock"
+        lock = open(os.path.join(tempfile.gettempdir(), name), "w")
+        fcntl.flock(lock, fcntl.LOCK_EX)
     try:
-        add_to_changelog(done)
-    except BaseException:
-        write_atomic(todo, text)
-        raise
+        text = todo.read_text(encoding="utf-8")
+        keep, done = split_todo(text.splitlines())
+        if not done:
+            return
+        # TODO first; any failure or interrupt from here on (even after the replace) puts TODO back.
+        try:
+            write_atomic(todo, "\n".join(keep) + "\n")
+            add_to_changelog(done)
+        except BaseException:
+            write_atomic(todo, text)
+            raise
+    finally:
+        if lock:
+            lock.close()
 
 
 if __name__ == "__main__":
