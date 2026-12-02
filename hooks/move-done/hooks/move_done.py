@@ -25,6 +25,18 @@ TODO = ROOT / "TODO.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 TITLE = "# Changelog"
 TICKED = re.compile(r"^(\s*)[-*] \[[xX]\] ")
+FENCE = re.compile(r"^\s*(```|~~~)")
+
+
+def fenced(lines):
+    """Flag per line: True for fence markers and lines inside a fenced code block."""
+    flags, inside = [], False
+    for l in lines:
+        marker = bool(FENCE.match(l))
+        flags.append(inside or marker)
+        if marker:
+            inside = not inside
+    return flags
 
 
 def write_atomic(path, text):
@@ -49,9 +61,10 @@ def indent(line):
 
 def split_todo(lines):
     keep, done = [], []
+    skip = fenced(lines)
     i = 0
     while i < len(lines):
-        m = TICKED.match(lines[i])
+        m = None if skip[i] else TICKED.match(lines[i])
         if not m:
             keep.append(lines[i])
             i += 1
@@ -76,9 +89,10 @@ def add_to_changelog(done):
     lines = text.splitlines()
     if not lines or not lines[0].startswith("# "):
         lines = [TITLE, ""] + lines
-    first = next((i for i, l in enumerate(lines) if l.startswith("## ")), None)
+    heads = [i for i, f in enumerate(fenced(lines)) if not f and lines[i].startswith("## ")]
+    first = heads[0] if heads else None
     if first is not None and lines[first].strip() == heading:
-        end = next((i for i in range(first + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+        end = heads[1] if len(heads) > 1 else len(lines)
         while end > first + 1 and not lines[end - 1].strip():
             end -= 1
         lines[end:end] = done
