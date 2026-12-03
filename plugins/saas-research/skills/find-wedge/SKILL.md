@@ -19,15 +19,16 @@ Find a specific buyer, recurring painful job, incumbent weakness, and testable s
 ## Workflow
 
 1. **Founder profile.** Ask once, save as `founder-profile.md`: domains known, reachable audiences/channels, tools used deeply, recurring problems seen, technical/design edge, constraints (hours/week, budget, geography, regulation), personal "no" list.
-2. **Search brief.** Fill: advantages, target buyer, job to be done, current workaround, likely incumbents, geography, time budget, channels, kill criteria. No domain given? Propose 6-10 from the founder's advantages; they choose or reject up to three.
-3. **Evidence corpus.** 20-50 recent, specific, first-person artefacts per candidate, from 4+ source types ([references/research-prompts.md](references/research-prompts.md)).
-4. **Extract evidence.** One record per complaint, workaround, switching story, or unmet need ([references/evidence-schema.md](references/evidence-schema.md)).
-5. **Cluster by job**, not by tool (template in the same file). A cluster matters when the workaround recurs across independent sources, buyers, or communities.
-6. **Wedge candidates.** 3-5 per strong cluster. Fields: buyer, trigger, painful job, workaround, incumbent, incumbent constraint, proposed outcome, one differentiation axis, reachable channel, expansion path, evidence links. Axes: vertical depth, workflow redesign, implementation speed, risk/compliance reduction, integration position, distribution, business model. Reject "better UX", "AI-powered", "more modern".
-7. **Score** 1-5 per dimension ([references/scoring-and-tests.md](references/scoring-and-tests.md)). Score informs judgement; it does not replace it. Top score = test next, not necessarily build.
-8. **Cheapest test.** One per shortlisted wedge, cheapest first: search/community, landing page, outbound offer, paid pilot or deposit, concierge ([references/scoring-and-tests.md](references/scoring-and-tests.md)). Never recommend building before willingness-to-pay evidence.
-9. **Apply kill rules** at every stage ([references/kill-criteria.md](references/kill-criteria.md)). Killed? Log it, move to the next candidate with a different primary risk.
-10. **Decision brief** (below).
+2. **Check tools.** List what this run needs and what is connected: web search and fetch (Firecrawl when connected: search plus scraping JavaScript-heavy public pages; no stealth proxies), Ahrefs or Semrush (search demand), Product Hunt (paid products, launch comments), Apify (review and Reddit actors; public pages only, no logins or block bypassing). If a needed one is missing, ask the user once to connect or install it (claude.ai connector settings, or `/mcp` / `/plugin` in Claude Code) or continue with the free fallback. Never install anything yourself.
+3. **Search brief.** Fill: advantages, target buyer, job to be done, current workaround, likely incumbents, geography, time budget, channels, kill criteria. No domain given? Propose 6-10 from the founder's advantages; they choose or reject up to three.
+4. **Evidence corpus.** 20-50 recent, specific, first-person artefacts per candidate, from 4+ source types ([references/research-prompts.md](references/research-prompts.md)).
+5. **Extract evidence.** One record per complaint, workaround, switching story, or unmet need ([references/evidence-schema.md](references/evidence-schema.md)).
+6. **Cluster by job**, not by tool (template in the same file). A cluster matters when the workaround recurs across independent sources, buyers, or communities.
+7. **Wedge candidates.** 3-5 per strong cluster. Fields: buyer, trigger, painful job, workaround, incumbent, incumbent constraint, proposed outcome, one differentiation axis, reachable channel, expansion path, evidence links. Axes: vertical depth, workflow redesign, implementation speed, risk/compliance reduction, integration position, distribution, business model, geography/language. Reject "better UX", "AI-powered", "more modern" unless the candidate names the structural reason the incumbent cannot copy it.
+8. **Score** 1-5 per dimension ([references/scoring-and-tests.md](references/scoring-and-tests.md)). Score informs judgement; it does not replace it. Top score = test next, not necessarily build.
+9. **Cheapest test.** One per shortlisted wedge, cheapest first: search/community, landing page, outbound offer, paid pilot or deposit, concierge ([references/scoring-and-tests.md](references/scoring-and-tests.md)). Never recommend building before willingness-to-pay evidence.
+10. **Apply kill rules** at every stage ([references/kill-criteria.md](references/kill-criteria.md)). Killed? Log it, move to the next candidate with a different primary risk.
+11. **Decision brief** (below).
 
 ## Quality gate
 
