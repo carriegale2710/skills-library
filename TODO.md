@@ -11,7 +11,6 @@ Add skills:
 
 Add hooks:
 
-- [ ] Add a hook for automatically moving a completed task in TODO.md to CHANGELOG.md with date
 
 Issues:
 
