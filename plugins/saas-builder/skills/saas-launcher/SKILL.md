@@ -26,245 +26,29 @@ This skill works alongside the following specialist skills. Each can also be use
 
 ---
 
-## Phase 0: Discovery Interview
+## Phase 0-1: Discovery and stack
 
-Before making any technical decisions, run a thorough discovery interview with the user. The goal is to clarify the product, target audience, and technical requirements.
-
-### Questions to Ask
-
-**Product and Business Model:**
-- What is the core function of the app? Can you describe it in one sentence?
-- Who is your target audience? (individual users, small business, enterprise)
-- What is your revenue model? (monthly subscription, annual subscription, one-time payment, freemium, usage-based)
-- How many pricing tiers will there be?
-- Will there be a free trial period?
-
-**User Experience:**
-- How will users sign up? (Google login, email/password, magic link, multiple options)
-- Is multi-language support needed?
-- Which devices will it be used on? (web, mobile web, native mobile)
-
-**Technical Preferences:**
-- Do you have a preferred tech stack? (framework, database, hosting)
-- Are there existing tools or accounts you already use? (Stripe, Vercel, AWS, etc.)
-- Team size? (solo founder, small team, large team)
-
-**Time and Priority:**
-- How quickly do you want to launch?
-- MVP or full product?
-- Which features are essential for Day 1, and which can be added later?
-
-### Post-Discovery Output
-
-Once the discovery interview is complete, summarise the following for the user:
-- Chosen tech stack and the rationale for each choice
-- Phase sequence and estimated timeline
-- Day 1 feature list vs. deferred items
-- List of external accounts that need to be created (Stripe, Google Cloud Console, email service, hosting, etc.)
+Interview the user first (product, audience, revenue model, auth, devices, stack preferences, timeline, Day 1 vs later), then recommend a stack and confirm any decisions already made. Defaults: Next.js App Router + TypeScript, Supabase, Stripe (Lemon Squeezy if tax liability must be avoided), Resend, Vercel. Question list, post-discovery summary and alternatives with when-to-pick: [references/discovery-and-stack.md](references/discovery-and-stack.md). Load it at the start of a new project.
 
 ---
 
-## Phase 1: Tech Stack Decisions
-
-For each decision, weigh the user's answers, project needs, and ecosystem maturity, then make a recommendation. If the user has already made decisions, confirm them and move on.
-
-### Framework Selection
-
-Our default recommendation is Next.js (App Router + TypeScript). Rationale: server and client rendering in the same project, built-in API routes, React ecosystem, zero-friction deployment with Vercel. TypeScript should be mandatory for every project — type safety saves you as the project grows.
-
-Alternative evaluation points:
-- Nuxt.js, only if the user is already deep in the Vue ecosystem and the cost of learning React is unacceptable
-- SvelteKit, only if very small bundle size is critical
-- Remix, only for form-heavy applications where nested routing is very complex
-
-### Database Selection
-
-Three main paths:
-
-**Supabase (PostgreSQL)** — Our default recommendation. Auth, database, realtime, and storage under one roof. Visual management via dashboard. Generous free tier. Best choice: most SaaS projects, especially solo founders.
-
-**MongoDB Atlas** — For projects requiring schema-less flexibility. If data structure changes frequently or nested document structures dominate. Fast prototyping with Mongoose. Best choice: content-driven apps, unstructured user-generated data.
-
-**Prisma + PostgreSQL** — Type-safe database queries, migration history, schema versioning. With managed PostgreSQL like Railway or Neon. Best choice: projects with multiple developers, complex relational data.
-
-### Payment Selection
-
-For the detailed decision guide, delegate to the **saas-payments** skill. Short summary:
-
-**Stripe** — Industry standard, lowest commission (2.9% + $0.30), best documentation. Tax management must be configured separately. Our default recommendation.
-
-**Lemon Squeezy** — As a Merchant of Record, the platform handles VAT/tax management. Commission is higher (5% + $0.50) but zero tax liability. A significant advantage if selling globally.
-
-### Email Selection
-
-For the detailed guide, delegate to the **saas-email** skill. Short summary:
-
-**Resend** — Modern API, beautiful templates with React Email, excellent Next.js compatibility. Our default recommendation.
-
-**Mailgun** — For projects requiring high volume, advanced routing, or inbound email processing.
-
-### Hosting Selection
-
-For the detailed guide, delegate to the **saas-deployment** skill. Short summary:
-
-**Vercel** — Next.js's home, zero configuration. Our default recommendation.
-
-**Railway** — For those who want database + backend + frontend on one platform.
-
-**Fly.io** — For those who want global distribution and container-based deployment.
-
----
-
-## Phase 2: Core Infrastructure
-
-First technical steps. What to do in this phase:
-
-1. **Project scaffold:** Create the project with the chosen framework. Set up TypeScript, Tailwind CSS, and a base UI library (shadcn/ui recommended). Create folder structure — route groups, lib directory, component directory, config directory, type definitions.
-
-2. **Environment variable architecture:** Set up the `.env.local` structure. Group variables by service and add descriptive comments. Create the `.env.local.example` template. Don't forget to add to `.gitignore`.
-
-3. **Database connection:** Activate the **saas-database** skill. Create the Supabase project, design the schema, set up RLS policies, configure connection pooling. Detailed guide in the **saas-database** skill.
-
-4. **Base layout:** Create the root layout file — font loading, metadata, SessionProvider. Separate route groups for the public page group (landing, login) and the protected page group (dashboard).
-
-When this phase is complete, there should be a running project with `npm run dev` — empty but structurally sound.
-
----
-
-## Phase 3: Authentication
-
-Activate the **saas-auth** skill. In this phase:
-
-- Configure the chosen auth strategy (OAuth, Magic Link, email/password, or combination)
-- Create login and registration pages
-- Set up middleware for protected routes
-- Make session data accessible on both server and client
-- Integrate with the user model
-
-Auth forms the foundation of every other layer. The payment system depends on user identity, email sending depends on user data, API protection depends on session. That's why auth must always be completed before payments.
-
----
-
-## Phase 4: Payment System
-
-Activate the **saas-payments** skill. In this phase:
-
-- Define and configure pricing plans
-- Set up the checkout flow (user → payment page → success/cancel)
-- Create the webhook handler and implement signature verification
-- Manage the subscription lifecycle (start, renewal, upgrade, cancellation, payment failure)
-- Customer portal integration
-- Plan-based access control (which features belong to which plan)
-
-Payments are the heart of a SaaS. The webhook handler is the single most critical file — bugs here directly cause revenue loss. Don't rush this phase.
-
----
-
-## Phase 5: Email Infrastructure
-
-Activate the **saas-email** skill. In this phase:
-
-- Configure the email service
-- Set up DNS records (SPF, DKIM, DMARC) — guide the user step by step
-- Create basic email templates (welcome, payment confirmation, payment failure)
-- If Magic Link is used, customise the login email template
-
-DNS changes can take 24–48 hours to propagate. That's why you should start the email phase as early as possible — add at least the DNS records on the first day of the project.
-
----
-
-## Phase 6: Landing Page and SEO
-
-Activate the **saas-landing-seo** skill. In this phase:
-
-- Design the landing page flow and create its components
-- Set up SEO fundamentals (metadata, sitemap, robots.txt, Open Graph)
-- Performance optimisation (images, fonts, bundle size)
-- Set up blog system if desired
-
-The landing page is the shop window of the product. First impressions are formed here. The pricing section must align with the plan definitions from Phase 4.
-
----
-
-## Phase 6.5: File Storage (Optional)
-
-If the project requires file uploads (profile photos, user documents, images), activate the **saas-storage** skill. In this phase:
-
-- Supabase Storage configuration
-- File upload endpoints and security checks
-- Image optimisation
-- Plan-based storage limits
-
-Not every SaaS needs this. Only implement if file upload is required.
-
----
-
-## Phase 7: Legal Compliance
-
-Activate the **saas-legal** skill. In this phase:
-
-- Create the privacy policy page (also required for Google OAuth approval)
-- Create the terms of service page
-- Prepare data collection disclosure text
-- Set up the cookie consent mechanism
-- Implement the account deletion flow
-
-Legal pages should appear in the landing page footer. The Google OAuth consent screen requires a privacy policy URL — so at minimum prepare a draft before auth.
-
----
-
-## Phase 8: API Security
-
-Activate the **saas-api-security** skill. In this phase:
-
-- Implement rate limiting
-- Set up plan-based API protection
-- Add the input validation layer
-- Standardise error handling
-- Create a health check endpoint
-
-This phase is typically added as a final security and quality layer on top of the other phases.
-
----
-
-## Phase 9: Testing
-
-Activate the **saas-testing** skill. In this phase:
-
-- Set up unit and integration tests with Vitest
-- Write webhook handler tests (the most critical tests)
-- Set up E2E tests with Playwright (auth and checkout flows)
-- Add test steps to the CI pipeline
-
-At minimum, the webhook handler and auth flow should be tested before deployment.
-
----
-
-## Phase 10: Analytics
-
-Activate the **saas-analytics** skill. In this phase:
-
-- Set up PostHog integration
-- Configure basic event tracking (signup, login, checkout, feature usage)
-- Set up user identification (identify) connection
-- Create conversion funnel and basic dashboard
-- Set up feature flag infrastructure (optional)
-
-Analytics can be set up in parallel with or immediately after deployment.
-
----
-
-## Phase 11: Deployment
-
-Activate the **saas-deployment** skill. In this phase:
-
-- Prepare the production environment
-- Update environment variables with production values
-- Configure domain and SSL
-- Switch the payment system to live mode
-- Complete DNS records
-- Run final verification tests
-- Set up monitoring and error tracking
+## Phases 2-11
+
+Do them in order, activating the named skill for each. Each phase's detail lives in that skill; the notes here are only what the orchestrator must enforce.
+
+| Phase | Skill | Orchestrator note |
+|---|---|---|
+| 2 Core infrastructure | saas-database | Scaffold (TypeScript, Tailwind, shadcn/ui), `.env.local` grouped by service plus `.env.local.example` and `.gitignore`, DB connection, root layout with public and protected route groups. Done = empty but structurally sound `npm run dev`. |
+| 3 Authentication | saas-auth | Foundation for everything else; payments, email and API protection depend on identity. Always finish before payments. |
+| 4 Payments | saas-payments | Webhook handler is the most critical file; bugs lose revenue. Do not rush. |
+| 5 Email | saas-email | DNS (SPF, DKIM, DMARC) takes 24-48h to propagate; add records on day one. Magic Link needs this before auth finishes. |
+| 6 Landing and SEO | saas-landing-seo | Pricing section must match Phase 4 plans. |
+| 6.5 Storage (optional) | saas-storage | Only if the product needs file uploads. |
+| 7 Legal | saas-legal | Privacy policy URL is required for Google OAuth approval; draft before auth. |
+| 8 API security | saas-api-security | Final security layer: rate limiting, validation, error handling, health check. |
+| 9 Testing | saas-testing | Minimum before deploy: webhook handler and auth flow. |
+| 10 Analytics | saas-analytics | Can run in parallel with deployment. |
+| 11 Deployment | saas-deployment | Needs all phases complete: live payments, domain and SSL, final verification, monitoring. |
 
 ---
 
