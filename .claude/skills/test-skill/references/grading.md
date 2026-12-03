@@ -34,4 +34,4 @@ Overall: count wins over comparable cases, note any case where one version did a
 
 Separate skill defects from fixture, harness, tool, and requirement issues. Verify cited contradictions by reading the files. Cite omissions by section, not invented quotes.
 
-Return: case matrix, then up to 12 root-cause clusters ranked safety → routing/artifacts → reliability. Each: ID, cases, location, quote or omission, consequence, evidence, confidence, exact replacement. Mark confirmed vs hypothesis.
+Return: case matrix, then up to 5 root-cause clusters (12 in full mode) ranked safety → routing/artifacts → reliability. Each, one or two lines: ID, cases, location, quote or omission, consequence, confidence, exact replacement. Mark confirmed vs hypothesis.
