@@ -2,7 +2,7 @@
 
 ## How to use this repo
 
-Do not force a skill when a normal direct answer is better. Use the smallest skill that solves the request; combine skills only when the work genuinely needs multiple stages.Ask a clarification question only if a missing answer would materially change the result.Preserve facts, assumptions, uncertainty, and decision status. If you need to know more about the purpose and structure of this repo, refer to [./README.md](README).
+Do not force a skill when a normal direct answer is better. Use the smallest skill that solves the request; combine skills only when the work genuinely needs multiple stages.Ask a clarification question only if a missing answer would materially change the result.Preserve facts, assumptions, uncertainty, and decision status. If you need to know more about the purpose and structure of this repo, refer to [README.md](README.md).
 
 ## Core Skill-Editing Rules
 
