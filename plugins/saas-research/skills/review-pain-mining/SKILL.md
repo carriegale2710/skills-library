@@ -39,7 +39,7 @@ QUALITY and SUPPORT complaints are weaker gaps. You'd be competing on execution,
 | Figma Community | Comments on plugin and widget pages. Also check the Figma forum for feature requests. |
 | WordPress.org | Support forum threads per plugin. Unresolved threads are useful. |
 | Product Hunt | Launch comments, mostly early-adopter feature asks. Weak on their own. |
-| Competitor Discord, public roadmap, feature-request boards (Canny, GitHub issues) | The same request repeated and still unshipped is GAP evidence. Read only public channels. |
+| Competitor Discord, public roadmap, feature-request boards (Canny, GitHub issues) | The same request repeated and still unshipped is GAP evidence. Read only public channels. No star filter: count each distinct requester as one "reviewer" for the strength rules. Votes and +1s are a weak extra signal, never a requester count. |
 
 ## Strength rules
 
