@@ -1,6 +1,6 @@
 ---
 name: job-ad-decoder
-description: Turn a job ad or position description into application facts, the vital 3-5 selection criteria, can/will/fit tags, evidence levels and keywords, and how well the user matches. Use before writing any application document.
+description: Turn a job ad or position description into application facts, the vital 3-5 selection criteria, can/will/fit tags, evidence levels and keywords. Use before writing any application document.
 ---
 
 # Job ad decoder

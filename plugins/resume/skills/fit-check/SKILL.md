@@ -6,7 +6,7 @@ argument-hint: "[paste the job posting]"
 
 # Fit check
 
-Input: the posting in $ARGUMENTS. If none, ask for it and stop.
+Input: the posting in $ARGUMENTS, pasted or as a URL to fetch. If none, or the URL cannot be fetched, ask the user to paste it and stop.
 Evidence: `resume/master-resume.md` and `resume/stories.md`. If neither exists, ask the user to paste a resume (one question only).
 
 1. Pull the must-haves from the ad. A requirement repeated 3+ times counts as a must-have.
