@@ -24,7 +24,7 @@ Output: `applications/<company>-<role>/criteria.md` in the format below.
     - **Leave it out:** drop the resume slot, and give the space to a stronger criterion
     - **Weak match:** use the best `weak` evidence, worded honestly (see `achievement-statements`, `references/reframing.md`)
     - **Accept:** apply anyway, and prepare an honest interview answer
-11. **Risks.** List anything a reader might hold against the user for this role: overqualified, a career change, a date gap, missing work rights, a required clearance or citizenship, a required degree, years of experience well below the ask, location. For each, note how the application answers it. Use the terminology map in `research.md`, if it exists, for the organisation language.
+11. **Risks.** List anything a reader might hold against the user for this role: overqualified, a career change, a date gap, missing work rights, a required clearance or citizenship, a required degree, years of experience well below the ask, location. For each, note how the application answers it. Also flag red flags in the ad itself: unrealistic requirements, signs of high turnover, a reposted ad, several roles in one ad, or an internal posting. Use the terminology map in `research.md`, if it exists, for the organisation language.
 
 ## Output format
 

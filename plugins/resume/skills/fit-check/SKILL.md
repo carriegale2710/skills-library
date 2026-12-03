@@ -1,30 +1,27 @@
 ---
 name: fit-check
-description: Check how well you fit a job posting. Paste the posting or its URL text, and get a verdict, your strongest evidence, and the gaps to address.
+description: Quick check of how well the user fits a job posting - a verdict, strongest evidence and top gaps - before committing to a full application. Use when the user pastes a job ad and asks "do I fit", "should I apply", "how well do I match", or wants to compare postings.
 argument-hint: "[paste the job posting]"
-disable-model-invocation: true
 ---
 
-The user wants a fit check on the job posting below.
+# Fit check
 
-- If no posting is included, ask them to paste it and stop.
-- If the Career Compass tools are available, use `explore_opportunity` with the posting. If
-  it says there is no saved history yet, ask them to paste a résumé first (that is the
-  only question), run `explore_opportunity` again with the pasted text as `resume`, then
-  offer to save the résumé with `save_career_section`.
-- If the tools are not available, follow "Doing the work without the tools" in the
-  career-compass skill, asking them to paste or attach a résumé if you have nothing of
-  theirs. In claude.ai chat the closing offer is the Career Compass card.
+Input: the posting in $ARGUMENTS, pasted or as a URL to fetch. If none, or the URL cannot be fetched, ask the user to paste it and stop.
+Evidence: `resume/master-resume.md` and `resume/stories.md`. If neither exists, ask the user to paste a resume (one question only).
 
-Lead with the verdict (strong, stretch, or long shot) in one line; if a knockout
-requirement (work authorization, location, license, minimum years) fails, that is the
-reason on that line. Then the must-haves marked meets, unclear, or doesn't meet, and the
-top two gaps. Finish by offering one next step: tailor the résumé, track it with
-`pipeline_add`, or "paste the next posting and I'll tell you which to apply to first".
-For a strong fit or stretch, the one question is the referral question, asked last, after
-everything else in the reply: "Do you know anyone at <company>? A referral reaches interview
-far more often than a cold application, and I can draft a short ask." Any other question
-(level, pay, a skill to confirm) becomes a `[confirm: ...]` note or a line in the gaps, not a
-second closing question.
+1. Pull the must-haves from the ad. A requirement repeated 3+ times counts as a must-have.
+2. Check knockouts first: work rights, location, licence or clearance, minimum years.
+3. Mark each must-have `meets`, `unclear` or `doesn't meet`, citing the evidence.
 
-$ARGUMENTS
+## Output
+
+- Line 1: verdict `strong`, `stretch` or `long shot`. If a knockout fails, it is the reason on this line.
+- Must-haves with marks.
+- Top 2 gaps.
+- One next step: start the full application (`job-hunter`), or "paste the next posting and I'll rank them".
+- For `strong` or `stretch`, end with one question: "Do you know anyone at <company>? A referral reaches interview far more often than a cold application, and I can draft a short ask."
+
+## Rules
+
+- Report fit only. Never invent evidence. Unknowns become `unclear`, not a second question.
+- Don't write files. `job-ad-decoder` writes `criteria.md` if the user goes ahead.
