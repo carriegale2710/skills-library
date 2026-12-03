@@ -2,7 +2,6 @@
 name: fit-check
 description: Quick check of how well the user fits a job posting - a verdict, strongest evidence and top gaps - before committing to a full application. Use when the user pastes a job ad and asks "do I fit", "should I apply", "how well do I match", or wants to compare postings.
 argument-hint: "[paste the job posting]"
-disable-model-invocation: true
 ---
 
 # Fit check
