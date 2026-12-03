@@ -105,6 +105,7 @@ applications/<company>-<role>/
 | `skills/application-lint`          | Checklists plus `lint.py` for resumes, cover letters, criteria and keyword coverage                                          |
 | `skills/docx-export`               | `export_docx.js` and Word templates                                                                                          |
 | `skills/interview-prep`            | Likely questions, matched stories, gap answers, hard questions and questions to ask                                          |
+| `skills/interview-script`          | Turns interview answers into a spoken script with breath, pause and emphasis marks                                           |
 | `skills/linkedin-profile`          | Writes your LinkedIn headline, About, experience, skills and Featured items                                                  |
 | `skills/career-changer-translator` | Translates skills and experience from one industry into the target field's language, and builds the "why I'm changing" story |
 | `skills/cold-email-writer`         | Writes personalised cold outreach emails to hiring managers and founders                                                     |
