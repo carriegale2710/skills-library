@@ -123,7 +123,7 @@ description: Generate OpenAPI documentation for an endpoint. Use when documentin
 
 Generate OpenAPI documentation for the endpoint at $ARGUMENTS.
 
-Use the template in [openapi-template.yaml](openapi-template.yaml) as the structure.
+Use the template in `openapi-template.yaml` as the structure.
 
 1. Read the endpoint code
 2. Extract path, method, parameters, request/response schemas
@@ -213,8 +213,8 @@ disable-model-invocation: true
 Generate tests for: $ARGUMENTS
 
 Reference these examples for the expected patterns:
-- Unit tests: [examples/unit-test.ts](examples/unit-test.ts)
-- Integration tests: [examples/integration-test.ts](examples/integration-test.ts)
+- Unit tests: `examples/unit-test.ts`
+- Integration tests: `examples/integration-test.ts`
 
 1. Analyze the source file
 2. Identify functions/methods to test
@@ -247,7 +247,7 @@ disable-model-invocation: true
 
 Create component: $ARGUMENTS
 
-Use templates in [templates/](templates/) directory:
+Use templates in `templates/` directory:
 1. Generate component from component.tsx.template
 2. Generate tests from component.test.tsx.template
 3. Generate Storybook story from component.stories.tsx.template
@@ -281,7 +281,7 @@ context: fork
 - Diff: !`gh pr diff`
 - Description: !`gh pr view`
 
-Review against [checklist.md](checklist.md).
+Review against `checklist.md`.
 
 For each item, mark ✅ or ❌ with explanation.
 ```
