@@ -24,7 +24,7 @@ Leverage motion deliberately. Think about where and if animation can serve the s
 
 Match complexity to the vision. Maximalist directions need elaborate execution; minimal directions need precision in spacing, type, and detail. Elegance is executing the chosen vision well.
 
-Consider written content carefully. Often a design brief may not contain real content, and it's up to you to come up with copy. Copy can make a design feel as templated as the design itself. See [frontend-copywriting.md](frontend-copywriting.md) for writing guidance.
+Consider written content carefully. Often a design brief may not contain real content, and it's up to you to come up with copy. Copy can make a design feel as templated as the design itself. See [frontend-copywriting.md](references/frontend-copywriting.md) for writing guidance.
 
 ## Process: brainstorm, explore, plan, critique, build, critique again
 
@@ -38,4 +38,4 @@ When writing the code, be careful of structuring your CSS selector specificities
 
 Try to do a lot of this planning and iteration in your thinking, and only show ideas to the user when you have higher confidence it'll delight them.
 
-> **Extended reference:** See [references/frontend-copywriting.md](frontend-copywriting.md) for in-depth guidance on restraint, self-critique, and writing copy in design.
+> **Extended reference:** See [references/frontend-copywriting.md](references/frontend-copywriting.md) for in-depth guidance on restraint, self-critique, and writing copy in design.
