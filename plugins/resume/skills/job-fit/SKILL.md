@@ -1,0 +1,53 @@
+---
+name: job-fit
+description: Quick triage before tailoring - mark each must-have in a job ad as met, partly or not met against the master resume, and give an apply, stretch or skip verdict. Use when the user pastes a job ad and asks "do I fit", "should I apply", "how well do I match", or right after tracker-intake, before resume-orchestrator.
+argument-hint: "[application folder, or paste the job ad]"
+---
+
+# Job fit
+
+Input: the job ad (`applications/<folder>/job-description.md`, pasted, or a URL to fetch), `resume/master-resume.md` and `resume/stories.md`. No master: ask the user to paste a resume (one question only).
+Output: `applications/<folder>/fit.md` if a folder is given, and the verdict in chat.
+
+Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does the full analysis later.
+
+## Steps
+
+1. List every must-have the ad marks "required", "essential" or "you will have". Repetition alone does not make a must-have; skip anything preferred, desirable or nice to have. Merge only true near-duplicates. Count all must-haves for the verdict; show at most 10, most important first.
+2. For each, find the strongest master bullet or story that proves it:
+   - **Met:** shown directly.
+   - **Partly:** related or weaker evidence (adjacent tool, smaller scope).
+   - **Not met:** no evidence. A skill listed with no bullet counts as not met.
+3. Flag hard blockers separately: required degree, licence, clearance, work rights, years of experience well above the master, location. Read work rights as unknown unless the master states it.
+4. Verdict (first that holds wins):
+   - **Apply:** all blockers clear and at least 70% of must-haves met.
+   - **Stretch:** no blocker clearly fails, and met + partly cover at least half.
+   - **Skip:** a blocker clearly fails, or fewer than half are met or partly met.
+5. Report the verdict first, then the top 1-2 reasons. For apply or stretch, end with one question: "Do you know anyone at <company>? A referral reaches interview far more often than a cold application, and I can draft a short ask."
+
+## Output format
+
+```markdown
+# Fit: <Role> — <Company>
+
+**Verdict:** apply | stretch | skip — <one-line reason>
+
+| Must-have | Fit | Proof (master bullet, short) |
+| --------- | --- | ---------------------------- |
+
+## Blockers
+
+- <blocker>: clear | fails | unknown
+
+## Next
+
+- apply/stretch: run `resume-orchestrator`, or `job-hunter` for the full application
+- skip: note the reason in the tracker Notes column (user's choice)
+```
+
+## Rules
+
+- Evidence comes only from the master and stories. Never invent or stretch a match; when unsure, mark `partly`.
+- No percentage score in the output. Use counts (e.g. 5/7 met).
+- The verdict is a recommendation. The user decides.
+- Don't change tracker status.

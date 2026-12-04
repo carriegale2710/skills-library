@@ -112,6 +112,13 @@ applications/<company>-<role>/
 | `skills/creative-portfolio-resume` | Balances visual design with ATS compatibility for creative roles                                                             |
 | `skills/reference-list-builder`    | Formats your professional references and prepares reference materials                                                        |
 | `skills/salary-negotiation-prep`   | Researches market rates, builds a negotiation strategy and writes counter-offer scripts                                      |
+| `skills/job-fit`                   | Quick apply, stretch or skip verdict on a job ad against your master resume                                                  |
+| `skills/verify-claims`             | Final audit of a document for unsupported numbers, invented facts, placeholders and length                                   |
+| `skills/star-stories`              | Writes and fills STAR stories from your master resume, or answers a list of behavioural questions                            |
+| `skills/resume-import`             | Merges up to 5 existing resumes into the master resume, confirming every edit                                                |
+| `skills/resume-drafter`            | Drafts a tailored resume in one pass from the master and the decoded ad                                                      |
+| `skills/resume-orchestrator`       | Runs decode, draft, lint, review and verify for the resume only                                                              |
+| `skills/tracker-intake`            | Fills an application's tracker row from the job ad                                                                           |
 
 ### Word templates
 
