@@ -18,7 +18,7 @@
 
 ### Big bets (high impact, hard):
 
-- [ ] test-skill uses way too many tokens (700,000 for 12 agents)
+- [x] test-skill uses way too many tokens (700,000 for 12 agents)
 - [ ] 25 `.claude/skills` copies plus cross-plugin copies (storyboard-writer, summarize, mom-test) drift by hand. Keep one source of truth (install own plugins locally or add a sync hook)
 - [x] Oversized SKILL.md files (four-steps 568 lines, playwright-cli 493, crossing-the-chasm 463, traction 436, lean-startup 374, autofix 337, saas-launcher 327, saas-deployment 303). Moved detail into `references/`; autofix skipped (safety-critical linear procedure, deliberately self-contained)
 
@@ -29,7 +29,7 @@
 - [ ] Skill name does not match folder: review-decision is `review`, diagnose-startup is `diagnose`. Confirm intended or rename
 - [ ] Fix MD040 warnings in plugins/resume/README.md (code fences at lines 11 and 68 need a language)
 - [ ] Add install line to plugins/ux-research/README.md (validator advice)
-- [ ] Blind-test `interview-script` with `test-skill` (new skill, never tested)
+- [x] Blind-test `interview-script` with `test-skill` (new skill, never tested)
 
 ### Skip (low impact):
 

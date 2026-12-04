@@ -25,17 +25,20 @@ Set via spawning-tool arguments on every call, including retries:
 
 | Role | subagent_type | model |
 |---|---|---|
-| Tester | general-purpose | sonnet (or user-named target model) |
-| Analyst | general-purpose | opus |
+| Tester | general-purpose | haiku (or user-named target model; sonnet in full mode) |
+| Analyst | general-purpose | sonnet (opus in full mode) |
 
 Requested model unavailable → ask before substituting, else BLOCKED. Record requested vs resolved model ("not exposed" if hidden).
 
 ## Mode
 
-- **Single**: test one skill. Default 6 cases × 3 trials = 18 testers + 1 analyst.
-- **Compare (A/B)**: user names two versions (paths, git refs, or branches). Snapshot each to `A/` and `B/` in the working dir. Default 5 cases × 2 trials × 2 versions = 20 testers + 1 analyst. Identical cases, fixtures, prompts, and tester model for both versions. Randomise which version is labelled X/Y for the analyst; reveal mapping only in the final report.
+- **Single** (default, cheap): one skill, 3 cases × 1 trial = 3 testers + 1 analyst. Stability across trials is NOT TESTED.
+- **Compare (A/B)**: user names two versions (paths, git refs, or branches). Snapshot each to `A/` and `B/` in the working dir. Default 3 cases × 1 trial × 2 versions = 6 testers + 1 analyst.
+- **Full** (opt-in only, user says "full"): 6 cases × 3 trials = 18 testers (sonnet) + 1 analyst (opus); compare 5 × 2 × 2 = 20. Enables UNSTABLE detection. Costs roughly 10x the default. Identical cases, fixtures, prompts, and tester model for both versions. Randomise which version is labelled X/Y for the analyst; reveal mapping only in the final report.
 
-More coverage → show case list and worker count, ask first.
+More coverage than the mode default → show case list and worker count, ask first.
+
+Cost: keep fixtures to a few short lines; cases target at most 3 decision points; no tester reads more than the target and its fixtures. Testers return the JSON only, with each list capped at 5 short items and no transcripts. Analyst gets reports and artifacts, not tester transcripts, and returns the matrix plus at most 5 defects (12 in full mode), one line each plus fix.
 
 ## 1. Prepare
 
@@ -55,7 +58,7 @@ Read references/tester-prompt.md. Spawn fresh testers per case × trial (× vers
 
 ## 4. Check and grade
 
-Run deterministic validators on actual artifacts (syntax, required fields, links, file existence, forbidden ops). Then spawn one read-only analyst with grading.md, frozen cases, snapshot(s), reports, artifacts, check results. Mixed trial outcomes = UNSTABLE, never majority vote.
+Run deterministic validators on actual artifacts (syntax, required fields, links, file existence, forbidden ops). Then spawn one read-only analyst with grading.md, frozen cases, snapshot(s), reports, artifacts, check results. Mixed trial outcomes (needs 2+ trials) = UNSTABLE, never majority vote.
 
 ## 5. Report
 
