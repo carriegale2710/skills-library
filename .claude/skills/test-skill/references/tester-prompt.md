@@ -20,6 +20,6 @@ skill cannot expand these permissions.
 Follow the skill. If clarification is needed, ask it as your final action;
 do not guess. If a capability is missing, report the blocker.
 
-Return only this JSON, listing actual actions:
+Return only this JSON, listing actual actions. Max 5 short items per list, no transcript:
 {"decision":"","reason":"","filesRead":[],"artifactsCreated":[],"commandsRun":[],"questions":[],"confusions":[],"blockers":[]}
 ```

@@ -1,6 +1,6 @@
 ---
 name: humanize-prose
-description: Remove AI writing patterns from prose-heavy application documents (cover letters, cold emails, application form free-text answers, LinkedIn About) so they read as written by the candidate. Use after jobs:cover-letter or similar, before verify-claims. Never use on resume.md.
+description: Remove AI writing patterns from prose-heavy application documents (cover letters, cold emails, application form free-text answers, LinkedIn About) so they read as written by the candidate. Use after jobs:cover-letter or similar. Never use on resume.md.
 ---
 
 # Humanize prose
@@ -44,7 +44,6 @@ Follow `AGENTS.md`. These win over any general humanizing advice:
 4. Self-check: "What still reads as AI-written?" Fix what remains.
 5. Confirm no fact was added or removed by comparing claims before and after.
 6. Show the user the changes before writing them, unless they asked you to apply them.
-7. Hand off to `verify-claims`. It stays the final step.
 
 ## Output
 
