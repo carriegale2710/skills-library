@@ -10,7 +10,7 @@
 
 ### Quick wins (high impact, easy):
 
-- [ ] humanize-prose hands off to `verify-claims`, which does not exist (SKILL.md:47 and description). Create the skill or drop the step
+- [x] humanize-prose hands off to `verify-claims`, which does not exist (SKILL.md:47 and description). Create the skill or drop the step
 - [ ] `.claude/skills` copies have drifted from plugins: help-me-decide is missing the shrink-decision line, tech-doc is missing the to-spec line. Re-sync from plugins
 - [x] 7 skills link to `../../CONNECTORS.md`, which does not exist (deploy-checklist, incident-response, architecture x2, standup, accessibility-review, design-critique). Add the file or drop the line
 - [x] README links to nonexistent `global/`, workflows/README glossary link has one `../` too many, AGENTS.md links `README` without `.md`
