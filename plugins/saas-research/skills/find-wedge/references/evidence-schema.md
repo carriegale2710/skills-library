@@ -1,6 +1,6 @@
 # Evidence Schema and Clustering
 
-Purpose: record format for `find-wedge` steps 4-5. Covers evidence records and workaround clusters only.
+Purpose: record format for `find-wedge` steps 5-6. Covers evidence records and workaround clusters only.
 
 ## Evidence record
 
