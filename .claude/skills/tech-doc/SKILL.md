@@ -37,6 +37,7 @@ Search first: README, docs/, wiki, runbooks/ for a doc with the same reader + jo
    └─ New team member, first weeks           → Onboarding
 Fits two? Write the narrower doc; link it from the broader one.
 Fits none? Not a type here (e.g. changelog, decision record): use that skill or ask.
+Planning a change to one feature? Use `to-spec`. Architecture docs describe the current design.
 ```
 
 ## Document Types
