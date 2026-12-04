@@ -1,6 +1,6 @@
 # Scoring and Cheapest Tests
 
-Purpose: scoring rubric and test design for `find-wedge` steps 7-8.
+Purpose: scoring rubric and test design for `find-wedge` steps 8-9.
 
 ## Scoring (1-5 each)
 

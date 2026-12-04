@@ -17,6 +17,8 @@ Two of three earns customer interviews. Three of three makes it a priority. Zero
 
 Read `references/founder-profile.md`. It holds the problem spaces, constraints and scoring weights. If the user names a different space, use theirs. If the profile is empty and the user names none, ask one question: which audience or problem space to hunt in.
 
+**Check tools.** List what this run needs and what is connected: web search and fetch (Firecrawl when connected: search plus scraping JavaScript-heavy public pages; no stealth proxies), Ahrefs or Semrush (search demand), Product Hunt (paid products, launch comments), Apify (review and Reddit actors; public pages only, no logins or block bypassing), and the step skills in Run order (from the saas-research plugin). If a needed one is missing, ask the user once to connect or install it (claude.ai connector settings, or `/mcp` / `/plugin` in Claude Code) or continue with the free fallback. Never install anything yourself.
+
 Pick the mode from the request:
 
 - **Hunt**: start from a problem space, end with a shortlist of 3 ideas.
