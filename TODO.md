@@ -24,12 +24,12 @@
 
 ### Fill-ins (low impact, easy):
 
-- [ ] Delete stale `plugins/product-manager/_archive/` (old to-prd and to-spec; git keeps history)
-- [x] Fix missing link targets: frontend-copywriting.md (frontend-design), template.sh (wizard), example files in claude-automation-recommender's skills-reference.md
+- [x] Delete stale `plugins/product-manager/_archive/` (old to-prd and to-spec; git keeps history)
+- [ ] Fix missing link targets: frontend-copywriting.md (frontend-design), template.sh (wizard), example files in claude-automation-recommender's skills-reference.md
 - [ ] Skill name does not match folder: review-decision is `review`, diagnose-startup is `diagnose`. Confirm intended or rename
-- [ ] Fix MD040 warnings in plugins/resume/README.md (code fences at lines 11 and 68 need a language)
-- [ ] Add install line to plugins/ux-research/README.md (validator advice)
-- [x] Blind-test `interview-script` with `test-skill` (new skill, never tested)
+- [x] Fix MD040 warnings in plugins/resume/README.md (code fences at lines 11 and 68 need a language)
+- [x] Add install line to plugins/ux-research/README.md (validator advice)
+- [ ] Blind-test `interview-script` with `test-skill` (new skill, never tested)
 
 ### Skip (low impact):
 
