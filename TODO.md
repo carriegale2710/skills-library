@@ -20,7 +20,7 @@
 
 - [ ] test-skill uses way too many tokens (700,000 for 12 agents)
 - [ ] 25 `.claude/skills` copies plus cross-plugin copies (storyboard-writer, summarize, mom-test) drift by hand. Keep one source of truth (install own plugins locally or add a sync hook)
-- [ ] Oversized SKILL.md files (four-steps 568 lines, playwright-cli 493, crossing-the-chasm 463, traction 436, lean-startup 374, autofix 337, saas-launcher 327, saas-deployment 303). Move detail into `references/`
+- [x] Oversized SKILL.md files (four-steps 568 lines, playwright-cli 493, crossing-the-chasm 463, traction 436, lean-startup 374, autofix 337, saas-launcher 327, saas-deployment 303). Moved detail into `references/`; autofix skipped (safety-critical linear procedure, deliberately self-contained)
 
 ### Fill-ins (low impact, easy):
 
