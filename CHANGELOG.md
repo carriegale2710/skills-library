@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- Hooks: `move-done` moves completed TODO.md tasks into CHANGELOG.md with a date, plus copies of the global hooks ([#25](https://github.com/carriegale2710/skills-library/pull/25)).
+- `saas-research`: competitor community sources and a tool check ([#27](https://github.com/carriegale2710/skills-library/pull/27)).
+- Marketplace: `writer` plugin registered ([#24](https://github.com/carriegale2710/skills-library/pull/24)).
+- New skills, an improved `find-wedge` skill packaged as a proper skill folder, and a new `system-builder` skill ([#17](https://github.com/carriegale2710/skills-library/pull/17), [#18](https://github.com/carriegale2710/skills-library/pull/18), [#20](https://github.com/carriegale2710/skills-library/pull/20)).
+
+### Changed
+
+- Plugins split so each loads per folder ([#21](https://github.com/carriegale2710/skills-library/pull/21)).
+- Skills structure and documentation reorganised ([#19](https://github.com/carriegale2710/skills-library/pull/19), [#20](https://github.com/carriegale2710/skills-library/pull/20)).
+- Resume plugin: duplicate skills removed, `fit-check` made self-contained ([#26](https://github.com/carriegale2710/skills-library/pull/26)).
+- Oversized SKILL.md files slimmed, detail moved into `references/` ([#32](https://github.com/carriegale2710/skills-library/pull/32)).
+- 11 long skill descriptions trimmed ([#23](https://github.com/carriegale2710/skills-library/pull/23)).
+- `test-skill`: cheap default run, full matrix opt-in ([#31](https://github.com/carriegale2710/skills-library/pull/31)).
+- `.claude/skills` copies synced from plugins ([#33](https://github.com/carriegale2710/skills-library/pull/33)).
+- Outdated skills deleted ([#22](https://github.com/carriegale2710/skills-library/pull/22)).
+
+### Fixed
+
+- Broken relative links in docs repaired ([#30](https://github.com/carriegale2710/skills-library/pull/30)).
+- Plugin READMEs corrected, stale product-manager archive dropped ([#29](https://github.com/carriegale2710/skills-library/pull/29)).
+- `resume`: removed handoff to nonexistent `verify-claims` ([#28](https://github.com/carriegale2710/skills-library/pull/28)).
+
 ## 2026-12-03
 - [x] Add a hook for automatically moving a completed task in TODO.md to CHANGELOG.md with date
 - [x] Delete duplicated skills from resume plugin
