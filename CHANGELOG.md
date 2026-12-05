@@ -11,9 +11,9 @@
 
 ### Changed
 
-- Plugins split so each loads per folder ([#21](https://github.com/carriegale2710/skills-library/pull/21)).
+- Plugin `dev` split into `dev-core`, `dev-frontend` and `dev-backend` so each loads per folder ([#21](https://github.com/carriegale2710/skills-library/pull/21)). Migrate: `dev:<skill>` becomes `dev-core:<skill>`, except `devops`, `migration`, `deploy-checklist` and `incident-response` (now `dev-backend:`) and `frontend-design` (moved from `ux-design` to `dev-frontend:`). Reinstall the new plugins and drop `dev`.
 - Skills structure and documentation reorganised ([#19](https://github.com/carriegale2710/skills-library/pull/19), [#20](https://github.com/carriegale2710/skills-library/pull/20)).
-- Resume plugin: duplicate skills removed, `fit-check` made self-contained ([#26](https://github.com/carriegale2710/skills-library/pull/26)).
+- Resume plugin: 11 duplicate skills removed, `fit-check` made self-contained ([#26](https://github.com/carriegale2710/skills-library/pull/26)). Replacements: `job-description-analyzer` -> `job-ad-decoder`; `resume-ats-optimizer` -> `application-lint`; `resume-section-builder`, `resume-formatter`, `tech-resume-optimizer` -> `section-architect`; `resume-bullet-writer`, `resume-quantifier` -> `achievement-statements`; `linkedin-profile-optimizer` -> `linkedin-profile`; `portfolio-case-study` -> `portfolio-curator`; `resume-tailor`, `resume-version-manager` -> `section-architect` and `job-ad-decoder` (no version-manager equivalent).
 - Oversized SKILL.md files slimmed, detail moved into `references/` ([#32](https://github.com/carriegale2710/skills-library/pull/32)).
 - 11 long skill descriptions trimmed ([#23](https://github.com/carriegale2710/skills-library/pull/23)).
 - `test-skill`: cheap default run, full matrix opt-in ([#31](https://github.com/carriegale2710/skills-library/pull/31)).
