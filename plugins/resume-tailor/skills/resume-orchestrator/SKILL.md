@@ -9,10 +9,10 @@ argument-hint: "[application folder]"
 Input: `applications/<folder>/` and a job ad in it or pasted. Master facts only; never edit `resume/` except by master write-back.
 
 1. `job-ad-decoder` writes `criteria.md`. Keep must-haves and role family. No match percentage. Never add gaps as claims.
-2. `resume-drafter` writes `resume.md`.
+2. `resume-drafter` writes `resume.md`. If one already exists, keep it as `resume.prev.md` and ask before replacing it.
 3. `application-lint` is run by the drafter. Fix every ERROR.
 4. Use `achievement-statements` or `section-architect` only where lint or the user's feedback calls for it. No new numbers.
 5. Show all proposed edits as location, old, new, master source. Apply only approved ones. Repeat on feedback until the user says done.
-6. `verify-claims` on `resume.md`. On FAIL, show issues as proposed edits, apply approved ones, verify again.
+6. Run `application-lint` on `resume.md` and fix every ERROR. Then `verify-claims`. On FAIL, show issues as proposed edits, apply approved ones, re-lint, verify again. If the user declines a fix, stop and report the unresolved FAIL.
 
-Report: what was cut, reworded, claims still needing evidence, and which skills ran. End on PASS.
+Report: what was cut, reworded, claims still needing evidence, and which skills ran. End on PASS, or on the unresolved FAIL if the user declined fixes.

@@ -13,17 +13,17 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 
 ## Steps
 
-1. List every must-have the ad marks "required", "essential" or "you will have". Repetition alone does not make a must-have; skip anything preferred, desirable or nice to have. Merge only true near-duplicates. Count all must-haves for the verdict; show at most 10, most important first.
+1. List every must-have the ad marks "required", "essential", "must have", "minimum qualifications" or "you will have". Repetition alone does not make a must-have; skip anything preferred, desirable or nice to have. Merge only true near-duplicates. Count all must-haves for the verdict; show at most 10, most important first.
 2. For each, find the strongest master bullet or story that proves it:
    - **Met:** shown directly.
    - **Partly:** related or weaker evidence (adjacent tool, smaller scope).
    - **Not met:** no evidence. A skill listed with no bullet counts as not met.
-3. Flag hard blockers separately: required degree, licence, clearance, work rights, years of experience well above the master, location. Read work rights as unknown unless the master states it.
-4. Verdict (first that holds wins):
+3. Flag hard blockers separately: required degree, licence, clearance, work rights, years of experience well above the master, location. Read work rights as unknown unless the master or the user states it.
+4. No must-haves found: report "insufficient criteria", ask the user for a fuller ad, and give no verdict. Otherwise verdict (first that holds wins):
    - **Apply:** all blockers clear and at least 70% of must-haves met.
    - **Stretch:** no blocker clearly fails, and met + partly cover at least half.
    - **Skip:** a blocker clearly fails, or fewer than half are met or partly met.
-5. Report the verdict first, then the top 1-2 reasons. For apply or stretch, end with one question: "Do you know anyone at <company>? A referral reaches interview far more often than a cold application, and I can draft a short ask."
+5. Report the verdict first, then the top 1-2 reasons. For apply or stretch, end with one question: "Anyone at <company> you could ask for a referral? I can draft the message."
 
 ## Output format
 

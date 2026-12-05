@@ -90,6 +90,7 @@ claude --plugin-dir ./plugins/saas-research
 - keep skill descriptions specific enough to be useful in real prompts;
 - maintain the folder structure when adding new content; and
 - review supporting references and bundle indexes when restructuring or renaming files.
+- edit skills under `plugins/` only, then run `scripts/sync-skills.sh` to update `.claude/skills/` and cross-plugin copies (`--check` fails on drift).
 
 ## What this repo is not
 

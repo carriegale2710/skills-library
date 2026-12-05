@@ -4,7 +4,7 @@ Top 15 entry-level interview questions below. They recur across Indeed, Headspac
 
 | #   | Question                                                                 | What they test               | Prep angle                                                        |
 | --- | ------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------- |
-| 1   | Tell me about yourself.                                                  | Communication, relevance     | 60–90 seconds: education/work → relevant skills → why this role   |
+| 1   | Tell me about yourself.                                                  | Communication, relevance     | about 2 minutes: education/work → relevant skills → why this role   |
 | 2   | Why do you want this job?                                                | Role fit, preparation        | Connect job duties to your skills and goals                       |
 | 3   | Why do you want to work here?                                            | Research, genuine interest   | Name one company-specific fact: product, mission, growth, culture |
 | 4   | What are your strengths?                                                 | Self-awareness, evidence     | Pick 2–3 strengths; give one short example each                   |

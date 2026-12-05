@@ -27,8 +27,8 @@ Every skill holds one line: Claude prepares and synthesizes; real people supply 
 **Claude Code**
 
 ```
-/plugin marketplace add /path/to/ux-researcher
-/plugin install ux-researcher@ux-researcher
+/plugin marketplace add carriegale2710/skills-library
+/plugin install ux-research@skills-library
 ```
 
 To try it without installing: `claude --plugin-dir /path/to/ux-researcher`.

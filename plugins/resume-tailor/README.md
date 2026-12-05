@@ -8,7 +8,7 @@ It follows the UNSW Careers guides to resumes, cover letters and selection crite
 
 In Claude Code:
 
-```
+```text
 /plugin marketplace add carriegale2710/skills-library
 /plugin install resume@skills-library
 ```
@@ -65,7 +65,7 @@ You can also call any skill on its own, for example `/jobs:cover-letter`. Use `/
 
 The plugin reads and writes Markdown in your workspace, so everything can live in Git.
 
-```
+```text
 resume/
   master-resume.md          everything about you; never sent to anyone
   stories.md                STAR stories for criteria, cover letters and interviews

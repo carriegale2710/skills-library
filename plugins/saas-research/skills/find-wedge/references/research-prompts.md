@@ -1,6 +1,6 @@
 # Research Prompts and Sources
 
-Purpose: source types and prompt patterns for `find-wedge` step 3. Replace `[ ]` with real values.
+Purpose: source types and prompt patterns for `find-wedge` step 4. Replace `[ ]` with real values.
 
 ## Source types (use 4+)
 
