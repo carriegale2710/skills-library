@@ -13,6 +13,6 @@ Input: `applications/<folder>/` and a job ad in it or pasted. Master facts only;
 3. `application-lint` is run by the drafter. Fix every ERROR.
 4. Use `achievement-statements` or `section-architect` only where lint or the user's feedback calls for it. No new numbers.
 5. Show all proposed edits as location, old, new, master source. Apply only approved ones. Repeat on feedback until the user says done.
-6. Run `application-lint` on `resume.md` and fix every ERROR. Then `verify-claims`. On FAIL, show issues as proposed edits, apply approved ones, re-lint, verify again. If the user declines a fix, stop and report the unresolved FAIL.
+6. Run `application-lint` on `resume.md` and fix every ERROR. If the user declines a lint ERROR fix, stop before `verify-claims` and report the open lint ERROR. Then `verify-claims`. On FAIL, show issues as proposed edits, apply approved ones, re-lint, verify again. If the user declines a fix, stop and report the unresolved FAIL.
 
-Report: what was cut, reworded, claims still needing evidence, and which skills ran. End on PASS, or on the unresolved FAIL if the user declined fixes.
+Report: what was cut, reworded, claims still needing evidence, and which skills ran. End on PASS, on the open lint ERROR if the user declined a lint fix, or on the unresolved verification FAIL if the user declined a verify fix.

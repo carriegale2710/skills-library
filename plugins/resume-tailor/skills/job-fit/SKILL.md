@@ -17,9 +17,9 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 2. For each, find the strongest master bullet or story that proves it:
    - **Met:** shown directly.
    - **Partly:** related or weaker evidence (adjacent tool, smaller scope).
-   - **Not met:** no evidence. A skill listed with no bullet counts as not met.
-3. Flag hard blockers separately: required degree, licence, clearance, work rights, years of experience well above the master, location. Read work rights as unknown unless the master or the user states it.
-4. No must-haves found: report "insufficient criteria", ask the user for a fuller ad, and give no verdict. Otherwise verdict (first that holds wins):
+   - **Not met:** no evidence in the master or stories. A skill with a where/how-used note is graded Met or Partly from that note; only a skill listed with no bullet and no usage note counts as not met.
+3. Flag hard blockers separately, only where the ad requires them: required degree, licence, clearance, work rights, years of experience well above the master, location. When the ad requires work rights and neither the master nor the user states them, read work rights as unknown. An ad that states no requirement produces no blocker.
+4. A blocker clearly fails: verdict **Skip**, even if no must-haves were found. Otherwise, no must-haves found: report "insufficient criteria", ask the user for a fuller ad, and give no verdict. Otherwise verdict (first that holds wins):
    - **Apply:** all blockers clear and at least 70% of must-haves met.
    - **Stretch:** no blocker clearly fails, and met + partly cover at least half.
    - **Skip:** a blocker clearly fails, or fewer than half are met or partly met.

@@ -18,7 +18,7 @@ Top 15 entry-level interview questions below. They recur across Indeed, Headspac
 | 12  | How do you handle feedback?                                              | Coachability                 | Give example of receiving feedback, changing approach, improving  |
 | 13  | What do you know about our company?                                      | Preparation                  | 3 facts: what they do, who they serve, why relevant to you        |
 | 14  | Where do you see yourself in five years?                                 | Direction, retention risk    | Realistic growth path aligned to role, not “your CEO”             |
-| 15  | What are your salary expectations?                                       | Market awareness             | Give researched range; defer detail if early-stage interview      |
+| 15  | What are your salary expectations?                                       | Market awareness             | Ask for their budgeted range first; give researched range only if pressed |
 
 Sources converge on these core themes: introduction, motivation, company knowledge, strengths/weaknesses, goals, behavioural “tell me about a time” questions, salary, and closing questions. [indeed](https://indeed.com/career-advice/interviewing/entry-level-interview-questions)
 

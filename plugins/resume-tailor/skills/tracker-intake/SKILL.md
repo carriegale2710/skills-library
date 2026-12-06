@@ -14,7 +14,7 @@ Input: the job ad (`applications/<folder>/job-description.md`, or pasted) and th
    - **Opening**: if the ad states it, add `opens YYYY-MM-DD` to Notes.
    - **Closing**: `YYYY-MM-DD`.
    - **Notes**: location and work mode, source URL copied exactly, and a short `; `-joined summary of stated eligibility (qualifications, working rights, location, availability). Copy the ad; never judge the user against it.
-3. Fill only empty cells; for Notes with existing text (e.g. a `job-fit` skip reason), keep it and append the extracted text after `; `. Escape `|` as `\|` in Markdown tables. Never change Folder, Status, Applied or Method. Set Follow up to about 2 weeks after Closing.
+3. Fill only empty cells; for Notes with existing text (e.g. a `job-fit` skip reason), keep it and append, after `; `, only extracted details not already in Notes (including the opening date and URL). Escape `|` as `\|` in Markdown tables. Never change Folder, Status, Applied or Method. Set Follow up to about 2 weeks after Closing.
 4. Unknown: leave empty and list it. Never guess a date or infer a location.
 5. Report the final row and every empty cell.
 

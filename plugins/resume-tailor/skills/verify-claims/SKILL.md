@@ -26,4 +26,4 @@ Check, in order:
 - Never edit silently. Propose changes; apply only on request.
 - Never invent evidence to make a claim pass. Ask the user, or cut the claim.
 - Don't set statuses or write files.
-- Cover letter or other prose: run `humanize-prose` first, then this check. If humanising changes a claim, verify again.
+- Cover letter or other prose: run `humanize-prose` first in show-only mode: it returns revised text and writes nothing. Check that revised text; save it only if the user approves. If humanising changes a claim, verify again.
