@@ -20,6 +20,7 @@ Use `section-architect` for section order, `achievement-statements` for bullet w
 ## Rules
 
 - No skills, tools or outcomes that are not in the master. No new numbers.
+- Work marked `NDA` in the master: generic wording only, no client names or figures, even where the master has them.
 - Project entries carry no dates unless the master gives a work-in-progress marker.
 - Headline states the target role and stack. No generic Skills section.
 - Finish with `verify-claims`.

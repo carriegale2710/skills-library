@@ -10,8 +10,8 @@ Input: the file to check, `resume/master-resume.md` and `resume/stories.md`. Mis
 
 Check, in order:
 
-1. **Numbers.** Every number, percentage and count must appear in the master or stories. Mark each `supported`, `estimate` (the master says approximate) or `unsupported`.
-2. **Facts.** Every employer, title, date, grade, tool and outcome matches the master. Flag anything the master does not state, and any gap in the master turned into a claim (exposure written as proficiency).
+1. **Numbers.** Every number, percentage and count must appear in the master or stories. Mark each `supported`, `estimate` (the master says approximate) or `unsupported`. Application metadata is exempt: the letter date needs no match, and a job reference is checked against the job ad.
+2. **Facts.** Every employer, title, date, grade, tool and outcome matches the master. Flag anything the master does not state, and any gap in the master turned into a claim (exposure written as proficiency). For work marked `NDA` in the master, flag any client name or figure.
 3. **Dates and stack.** Dates overlap or gap only as the master's "Date gaps" explain. A project's stack matches its master entry.
 4. **Placeholders.** List every `TODO`, `[...]`, `<...>` and missing contact or link.
 5. **Banned content.** No referees or "references available upon request". No salary unless the ad asked.
@@ -19,11 +19,11 @@ Check, in order:
 
 ## Output
 
-`PASS` or `FAIL` on line 1, then a numbered list: file line, problem, suggested fix.
+`PASS` or `FAIL` on line 1 for the requested file, then a numbered list: file line, problem, suggested fix. A proposed revision gets its own result, labelled as such, never reported as the file's result.
 
 ## Rules
 
 - Never edit silently. Propose changes; apply only on request.
 - Never invent evidence to make a claim pass. Ask the user, or cut the claim.
 - Don't set statuses or write files.
-- Cover letter or other prose: run `humanize-prose` first in show-only mode: it returns revised text and writes nothing. Check that revised text; save it only if the user approves. If humanising changes a claim, verify again.
+- Cover letter or other prose: check the requested file first. Then run `humanize-prose` in show-only mode (it returns revised text and writes nothing) and check the revision separately. A revision that changes a fact fails. Save it only if the user approves.

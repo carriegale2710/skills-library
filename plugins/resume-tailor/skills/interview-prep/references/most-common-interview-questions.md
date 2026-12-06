@@ -49,4 +49,4 @@ Always bring 2–3. Strong options:
 
 ## Australia-specific note
 
-For Australian entry-level roles, expect availability, right-to-work status, and sometimes notice period. Salary expectations are more common in later rounds; check comparable Australian roles before naming a range. [headspace.org](https://headspace.org.au/explore-topics/for-young-people/common-job-interview-questions/)
+General guidance (not from a cited source): Australian entry-level interviews may ask about availability, right-to-work status and notice period, and salary tends to come up in later rounds. Before naming a salary range, check comparable Australian roles. [headspace.org](https://headspace.org.au/explore-topics/for-young-people/common-job-interview-questions/)

@@ -6,7 +6,7 @@ argument-hint: "[application folder]"
 
 # Tracker intake
 
-Input: the job ad (`applications/<folder>/job-description.md`, or pasted) and the existing tracker in `applications/` (`tracker.csv` or `tracker.md`; update that one, never create a second). Row format is in the `job-hunter` agent.
+Input: the job ad (`applications/<folder>/job-description.md`, or pasted) and the existing tracker in `applications/` (`tracker.csv` or `tracker.md`; update that one, never create a second). Spreadsheet trackers (`.xlsx`) are not supported; ask the user to export to CSV. Row format is in the `job-hunter` agent.
 
 1. Find the row whose Folder equals `<folder>`. None: add one at the top with Status `drafting`.
 2. Extract only what the ad states:
@@ -18,4 +18,4 @@ Input: the job ad (`applications/<folder>/job-description.md`, or pasted) and th
 4. Unknown: leave empty and list it. Never guess a date or infer a location.
 5. Report the final row and every empty cell.
 
-Next step: `job-fit`, then `resume-orchestrator`.
+Next step: `job-fit`. On apply or stretch, `resume-orchestrator`; on skip or insufficient criteria, ask the user before drafting.

@@ -41,13 +41,13 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 
 ## Next
 
-- apply/stretch: run `resume-orchestrator`, or `job-hunter` for the full application
+- apply/stretch: run `resume-orchestrator` (no master yet: save the pasted resume with `resume-import` first), or `job-hunter` for the full application
 - skip: note the reason in the tracker Notes column (user's choice)
 ```
 
 ## Rules
 
-- Evidence comes only from the master and stories. Never invent or stretch a match; when unsure, mark `partly`.
+- Evidence comes only from the master and stories, or, when no master exists, the pasted resume (provisional). Never invent or stretch a match; when unsure, mark `partly`.
 - No percentage score in the output. Use counts (e.g. 5/7 met).
 - The verdict is a recommendation. The user decides.
 - Don't change tracker status.
