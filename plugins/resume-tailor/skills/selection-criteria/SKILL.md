@@ -27,7 +27,7 @@ Copy every criterion exactly, as `##` headings. Add `###` sub-headings only wher
 
 ## 2. Plan before writing
 
-List every criterion. For each, pick the best story from `resume/stories.md` with `Status: ready` (skip `draft` stories) and supporting items from the resume. Draw from all parts of the resume: work, projects, study, volunteering. Avoid using the same main story for two criteria. If a criterion has no good evidence, ask the user before writing.
+List every criterion. For each, pick the best story from `resume/stories.md` (skip stories marked `Status: draft`; a story with no `Status` counts as ready) and supporting items from the resume. Draw from all parts of the resume: work, projects, study, volunteering. Avoid using the same main story for two criteria. If a criterion has no good evidence, ask the user before writing.
 
 ## 3. Write each response in 3 parts
 

@@ -6,7 +6,7 @@ argument-hint: "[application folder]"
 
 # Resume drafter
 
-Input: `applications/<folder>/criteria.md` (run `job-ad-decoder` first if missing), `resume/master-resume.md`, `resume/stories.md`. Output: `applications/<folder>/resume.md`.
+Input: `applications/<folder>/criteria.md` (run `job-ad-decoder` first if missing), `resume/master-resume.md`, `resume/stories.md` (missing: treat as empty). Output: `applications/<folder>/resume.md`.
 
 Use `section-architect` for section order, `achievement-statements` for bullet wording and `career-profile` for the summary. This skill picks content and applies the rules below.
 

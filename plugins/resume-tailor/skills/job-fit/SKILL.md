@@ -41,7 +41,7 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 
 ## Next
 
-- apply/stretch: run `resume-orchestrator` (no master yet: save the pasted resume with `resume-import` first), or `job-hunter` for the full application
+- apply/stretch: run `resume-orchestrator` (no master yet: save the pasted resume with `resume-import` first; a missing `resume/stories.md` is treated as an empty story bank), or `job-hunter` for the full application
 - skip: note the reason in the tracker Notes column (user's choice)
 ```
 
