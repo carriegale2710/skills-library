@@ -15,7 +15,7 @@ Use `section-architect` for section order, `achievement-statements` for bullet w
 3. Gaps: if a must-have has no master evidence, ask one open question (where, what they did, tools, scope). Confirmed facts go into the master first, never straight into the resume. No defensible example: record the gap and carry on. Never turn exposure into proficiency.
 4. Write the summary last, 2-3 lines, master facts only. Mirror the ad's phrasing only where it is true; no keyword stuffing.
 5. Order so the most relevant comes first. Aim for one page, never over two; cut least relevant first.
-6. Write `resume.md`. Run `application-lint` with `--type resume --keywords applications/<folder>/criteria.md applications/<folder>/resume.md`.
+6. Write `resume.md`. If it already exists (direct run), keep it as `resume.prev.md` and ask before replacing it. Run `application-lint` with `--type resume --keywords applications/<folder>/criteria.md applications/<folder>/resume.md`.
 
 ## Rules
 
@@ -23,6 +23,6 @@ Use `section-architect` for section order, `achievement-statements` for bullet w
 - Work marked `NDA` in the master: generic wording only, no client names or figures, even where the master has them.
 - Project entries carry no dates unless the master gives a work-in-progress marker.
 - Headline states the target role and stack. No generic Skills section.
-- Finish with `verify-claims`.
+- Finish with `verify-claims`, unless `resume-orchestrator` called you: it runs `verify-claims` after lint is resolved.
 
 Report: bullets cut, wording changed, claims needing evidence, gaps found, `TODO`s left.

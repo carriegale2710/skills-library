@@ -18,8 +18,8 @@ Template: `../master-resume/templates/stories-template.md`. Interview method: `.
 ## Steps
 
 1. **Intake.** Read `stories.md` (may not exist), the master and `criteria.md` if present. Flag any story whose source is gone or changed.
-   - Coverage: table of theme, covering story or none, best master achievement. Themes: problem solving, teamwork, conflict, leadership, failure, learning fast, deadline, feedback, explaining tech to non-tech, customer focus, plus 1-2 from the target role. User picks 1-3.
-   - Question: table of question, best existing story, fit (`strong`, `weak`, `none`). One achievement backs at most 2 questions. User accepts or overrides.
+   - Coverage: table of theme, covering story or none (a `Status: draft` story is incomplete, not coverage: offer to complete it), best master achievement. Themes: problem solving, teamwork, conflict, leadership, failure, learning fast, deadline, feedback, explaining tech to non-tech, customer focus, plus 1-2 from the target role. User picks 1-3.
+   - Question: table of question, best existing story, fit (`strong`, `weak`, `none`; a `Status: draft` story is incomplete: offer to complete it). One achievement backs at most 2 questions. User accepts or overrides.
    - Draw from all experience: work, projects, study, volunteering, retail and hospitality.
 2. **Draft** each story from the template: first person, past tense, plain, no added claims. Mark unknown parts `TODO`; `Status: draft` while any remain.
 3. **Interview** only if a `TODO` remains or Action says "we" with no personal part. At most 3 questions at a time, prefer one. Ask what the user did, decided and why, and how they know the result. Stop after 2-3 tries on one gap and leave it `TODO`. Never suggest an answer for the user to agree with.

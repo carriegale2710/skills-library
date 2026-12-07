@@ -13,7 +13,7 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 
 ## Steps
 
-1. List every must-have the ad marks "required", "essential", "must have", "minimum qualifications" or "you will have". Repetition alone does not make a must-have; skip anything preferred, desirable or nice to have. Merge only true near-duplicates. Count all must-haves for the verdict; show at most 10, most important first.
+1. List every must-have the ad marks "required", "essential", "must have", "minimum qualifications" or "you will have". Also count a requirement repeated 3 or more times, as `job-ad-decoder` does. Skip anything preferred, desirable or nice to have. Merge only true near-duplicates. Count all must-haves for the verdict; show at most 10, most important first.
 2. For each, find the strongest master bullet or story that proves it:
    - **Met:** shown directly.
    - **Partly:** related or weaker evidence (adjacent tool, smaller scope).

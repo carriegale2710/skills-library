@@ -11,8 +11,8 @@ Input: the file to check, `resume/master-resume.md` and `resume/stories.md` (mis
 Check, in order:
 
 1. **Numbers.** Every number, percentage and count must appear in the master or stories. Mark each `supported`, `estimate` (the master says approximate) or `unsupported`. Application metadata is exempt: the letter date needs no match, and a job reference is checked against the job ad, or the reference recorded in `criteria.md` if the ad is not saved. Neither available: ask the user for the ad.
-2. **Facts.** Every employer, title, date (except the letter date), grade, tool and outcome matches the master. Flag anything the master does not state, and any gap in the master turned into a claim (exposure written as proficiency). For work marked `NDA` in the master, flag any client name or figure.
-3. **Dates and stack.** Dates overlap or gap only as the master's "Date gaps" explain. A project's stack matches its master entry.
+2. **Facts.** Every employer, job title, date (except the letter date), grade, tool and outcome in the candidate's history matches the master. The target position and recipient's title match the ad or `criteria.md`. Flag anything the master does not state, and any gap in the master turned into a claim (exposure written as proficiency). For work marked `NDA` in the master, flag any client name or figure.
+3. **Dates and stack.** Dates overlap only as the master's dates show; a gap of 3 months or more needs a master "Date gaps" entry. A project's stack matches its master entry.
 4. **Placeholders.** List every `TODO`, `[...]`, `<...>` and missing contact or link.
 5. **Banned content.** No referees or "references available upon request". No salary unless the ad asked.
 6. **Length.** Estimate pages. Resume over two pages is a FAIL; list what to cut.
