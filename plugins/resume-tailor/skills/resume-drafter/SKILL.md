@@ -15,7 +15,7 @@ Use `section-architect` for section order, `achievement-statements` for bullet w
 3. Gaps: if a must-have has no master evidence, ask one open question (where, what they did, tools, scope). Confirmed facts go into the master first, never straight into the resume. No defensible example: record the gap and carry on. Never turn exposure into proficiency.
 4. Write the summary last, 2-3 lines, master facts only. Mirror the ad's phrasing only where it is true; no keyword stuffing.
 5. Order so the most relevant comes first. Aim for one page, never over two; cut least relevant first.
-6. Write `resume.md`. If it already exists (direct run), keep it as `resume.prev.md` and ask before replacing it. Run `application-lint` with `--type resume --keywords applications/<folder>/criteria.md applications/<folder>/resume.md`.
+6. Write `resume.md`. If it already exists (direct run), keep it as `resume.prev.md` (if that exists, use `resume.prev-2.md`; never overwrite a backup) and ask before replacing it. If the user declines, stop and report it. Run `application-lint` with `--type resume --keywords applications/<folder>/criteria.md applications/<folder>/resume.md`.
 
 ## Rules
 

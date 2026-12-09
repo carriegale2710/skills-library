@@ -23,7 +23,7 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
    - **Apply:** all blockers clear and at least 70% of must-haves met.
    - **Stretch:** no blocker clearly fails, and met + partly cover at least half.
    - **Skip:** a blocker clearly fails, or fewer than half are met or partly met.
-5. Report the verdict first, then the top 1-2 reasons. For apply or stretch, end with one question: "Anyone at <company> you could ask for a referral? I can draft the message."
+5. With a verdict, report it first, then the top 1-2 reasons. With insufficient criteria, report that and ask for a fuller ad. For apply or stretch, end with one question: "Anyone at <company> you could ask for a referral? I can draft the message."
 
 ## Output format
 
@@ -31,6 +31,7 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 # Fit: <Role> — <Company>
 
 **Verdict:** apply | stretch | skip — <one-line reason>
+(No must-haves and no failed blocker: write `**Verdict:** insufficient criteria — paste a fuller ad` and omit the table.)
 
 | Must-have | Fit | Proof (master bullet, short) |
 | --------- | --- | ---------------------------- |
