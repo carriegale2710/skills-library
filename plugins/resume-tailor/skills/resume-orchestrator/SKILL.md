@@ -9,7 +9,7 @@ argument-hint: "[application folder]"
 Input: `applications/<folder>/` and a job ad in it or pasted. Master facts only; never edit `resume/` except by master write-back.
 
 1. `job-ad-decoder` writes `criteria.md`. Keep must-haves and role family. No match percentage. Never add gaps as claims.
-2. `resume-drafter` writes `resume.md`. If one already exists, keep it as `resume.prev.md` (if that exists, use `resume.prev-2.md`; never overwrite a backup) and ask before replacing it. If the user declines, stop and report that the replacement was declined; do not lint or verify the old file.
+2. `resume-drafter` writes `resume.md`. If one already exists, keep it as `resume.prev.md` (if that exists, use the next free `resume.prev-N.md`, N from 2; never overwrite a backup) and ask before replacing it. If the user declines, stop and report that the replacement was declined; do not lint or verify the old file.
 3. `application-lint` is run by the drafter. Propose each ERROR fix and apply only if approved. If the user declines, stop and report the open ERROR.
 4. Use `achievement-statements` or `section-architect` only where lint or the user's feedback calls for it. No new numbers.
 5. Show all proposed edits as location, old, new, master source. Apply only approved ones. Repeat on feedback until the user says done.
