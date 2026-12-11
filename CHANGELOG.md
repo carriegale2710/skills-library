@@ -17,7 +17,7 @@
 ### Changed
 
 - `resume` plugin folder moved to `plugins/resume-tailor/`; `fit-check` replaced by `job-fit`. Stories are used only once marked `Status: ready` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
-- Deleted resume-tailor plugin from this repo. Why? -> Migrating to gh repo [`carriegale2710/resume-tailor`](https://github.com/carriegale2710/resume-tailor) as single source of truth to prevent version drift. Migrate: `/plugin install resume@skills-library` no longer works. Clone `resume-tailor` and open it in Claude Code; its skills load from `.claude/skills/` and are invoked by bare name (`cover-letter`), with no plugin install and no namespace. Setup steps: see that repo's `AGENTS.md`.
+- Deleted resume-tailor plugin from this repo. Why? -> Migrating to gh repo [`carriegale2710/resume-tailor`](https://github.com/carriegale2710/resume-tailor) as single source of truth to prevent version drift. Migrate: `/plugin install resume@skills-library` no longer works. Clone `resume-tailor` and open it in Claude Code; its skills load from `.claude/skills/` and are invoked by bare name (`cover-letter`), with no plugin install and no namespace. Setup steps: see that repo's `AGENTS.md`. Move your data by hand; old files are not deleted. `resume/master-resume.md` goes to `master/master-resume.md`; `resume/stories.md` goes to `master/stories.md` (created on first write-back); `applications/tracker.md` becomes `applications/tracker.csv` (Markdown table to CSV).
 
 ## [0.3.0] - 2026-12-06
 
