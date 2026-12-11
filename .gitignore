@@ -1,3 +1,7 @@
 Claude outputs/
 .env
 .claude/saves/
+node_modules/
+__pycache__/
+*.pdf
+.DS_Store
