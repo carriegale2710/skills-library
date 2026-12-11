@@ -12,7 +12,7 @@ Copied (markdown only; bundled scripts left out) and adapted. Each skill folder 
 | accessibility-review, design-critique | plugins/ux-design/skills/ | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 |
 | citation-check, research-litnote | plugins/ux-research/skills/ | [najikay/claude-research-skills](https://github.com/najikay/claude-research-skills) | Apache-2.0 |
 | decision-matrix | plugins/ux-design/skills/ | [najikay/claude-research-skills](https://github.com/najikay/claude-research-skills) | Apache-2.0 |
-| github-portfolio-builder | plugins/resume/skills/ | [rachaelquisel/github-portfolio-builder](https://github.com/rachaelquisel/github-portfolio-builder) | MIT |
+| github-portfolio-builder | plugins/resume-tailor/skills/ | [rachaelquisel/github-portfolio-builder](https://github.com/rachaelquisel/github-portfolio-builder) | MIT |
 | headlines | plugins/marketing/skills/ | [donheidi/online-writing-skills](https://github.com/donheidi/online-writing-skills) | MIT |
 | improve-writing, tldr | plugins/productivity/skills/ | [donheidi/online-writing-skills](https://github.com/donheidi/online-writing-skills) | MIT |
 | me | plugins/productivity/skills/ | [ddutchie/write-like-me](https://github.com/ddutchie/write-like-me) | MIT |

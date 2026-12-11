@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `resume` plugin 1.5.0: new skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+
+### Changed
+
+- `resume` plugin folder moved to `plugins/resume-tailor/`; `fit-check` replaced by `job-fit`. Stories are used only once marked `Status: ready` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+
 ## [0.3.0] - 2026-12-06
 
 ### Added

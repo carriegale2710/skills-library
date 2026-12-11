@@ -8,7 +8,7 @@ argument-hint: "[application folder]"
 
 Input: the job ad (`applications/<folder>/job-description.md`, or pasted) and the existing tracker in `applications/` (`tracker.csv` or `tracker.md`; update that one, never create a second; none exists: create `applications/tracker.md` with the header from the `job-hunter` agent). Spreadsheet trackers (`.xlsx`) are not supported; ask the user to export to CSV. Row format is in the `job-hunter` agent.
 
-1. Find the row whose Folder equals `<folder>`. None: add one at the top with Folder `<folder>` and Status `drafting`. No `<folder>` given (pasted ad): ask for it first; never match a row with an empty Folder automatically. If an empty-Folder row looks like this application (same company and role), ask the user to confirm it before filling its Folder; otherwise add a row.
+1. No `<folder>` given (pasted ad): ask for it first. Find the row whose Folder equals `<folder>`. None: if an empty-Folder row looks like this application (same company and role), ask the user to confirm it and, if confirmed, fill its Folder and use that row; never match an empty Folder automatically. Only when no row is confirmed, add one at the top with Folder `<folder>` and Status `drafting`.
 2. Extract only what the ad states:
    - **Company**, **Role**: as posted.
    - **Opening**: if the ad states it, add `opens YYYY-MM-DD` to Notes.
