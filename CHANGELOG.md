@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## Changed
+
+- Deleted resume-tailor plugin from this repo. Why? -> Migrating to gh repo `carriegale2710/resume-tailor/.claude/` as single source of truth to prevent version drift.
+
+## [0.4.0]
+
 ### Added
 
 - `resume` plugin 1.5.0: new skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
@@ -37,6 +43,7 @@
 - `resume`: removed handoff to nonexistent `verify-claims` ([#28](https://github.com/carriegale2710/skills-library/pull/28)).
 
 ## 2026-12-04
+
 - [x] 7 skills link to `../../CONNECTORS.md`, which does not exist (deploy-checklist, incident-response, architecture x2, standup, accessibility-review, design-critique). Add the file or drop the line
 - [x] README links to nonexistent `global/`, workflows/README glossary link has one `../` too many, AGENTS.md links `README` without `.md`
 - [x] handoff's writing-for-agents.md links to nonexistent `write-a-skill`. Point it at system-builder
@@ -44,5 +51,6 @@
 - [x] Fix missing link targets: frontend-copywriting.md (frontend-design), template.sh (wizard), example files in claude-automation-recommender's skills-reference.md
 
 ## 2026-12-03
+
 - [x] Add a hook for automatically moving a completed task in TODO.md to CHANGELOG.md with date
 - [x] Delete duplicated skills from resume plugin
