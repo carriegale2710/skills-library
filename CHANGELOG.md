@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-11
+- [x] `.claude/skills` copies have drifted from plugins: help-me-decide is missing the shrink-decision line, tech-doc is missing the to-spec line. Re-sync from plugins
+- [x] 7 skills link to `../../CONNECTORS.md`, which does not exist (deploy-checklist, incident-response, architecture x2, standup, accessibility-review, design-critique). Add the file or drop the line
+- [x] README links to nonexistent `global/`, workflows/README glossary link has one `../` too many, AGENTS.md links `README` without `.md`
+- [x] handoff's writing-for-agents.md links to nonexistent `write-a-skill`. Point it at system-builder
+- [x] 25 `.claude/skills` copies plus cross-plugin copies (storyboard-writer, summarize, mom-test) drift by hand. Keep one source of truth (install own plugins locally or add a sync hook) Fixed with `scripts/sync-skills.sh`
+- [x] test-skill uses way too many tokens (700,000 for 12 agents)
+- [x] Oversized SKILL.md files (four-steps 568 lines, playwright-cli 493, crossing-the-chasm 463, traction 436, lean-startup 374, autofix 337, saas-launcher 327, saas-deployment 303). Moved detail into `references/`; autofix skipped (safety-critical linear procedure, deliberately self-contained)
+- [x] Delete stale `plugins/product-manager/_archive/` (old to-prd and to-spec; git keeps history)
+- [x] Fix MD040 warnings in plugins/resume-tailor/README.md (code fences at lines 11 and 68 need a language)
+- [x] Add install line to plugins/ux-research/README.md (validator advice)
+
 ## [Unreleased]
 
 ## Changed
