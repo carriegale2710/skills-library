@@ -15,7 +15,6 @@
 ### Fill-ins (low impact, easy):
 
 - [ ] Skill name does not match folder: review-decision is `review`, diagnose-startup is `diagnose`. Confirm intended or rename
-- [ ] Blind-test `interview-script` with `test-skill` (new skill, never tested)
 
 ### Skip (low impact):
 
