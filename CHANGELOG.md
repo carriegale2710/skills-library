@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11
+- [x] `.claude/skills` copies have drifted from plugins: help-me-decide is missing the shrink-decision line, tech-doc is missing the to-spec line. Re-sync from plugins
+- [x] 25 `.claude/skills` copies plus cross-plugin copies (storyboard-writer, summarize, mom-test) drift by hand. Keep one source of truth (install own plugins locally or add a sync hook) Fixed with `scripts/sync-skills.sh`
+- [x] test-skill uses way too many tokens (700,000 for 12 agents)
+- [x] Delete stale `plugins/product-manager/_archive/` (old to-prd and to-spec; git keeps history)
+- [x] Fix MD040 warnings in plugins/resume-tailor/README.md (code fences at lines 11 and 68 need a language)
+- [x] Add install line to plugins/ux-research/README.md (validator advice)
+
 ## [Unreleased]
 
 ### Added
@@ -9,6 +17,7 @@
 ### Changed
 
 - `resume` plugin folder moved to `plugins/resume-tailor/`; `fit-check` replaced by `job-fit`. Stories are used only once marked `Status: ready` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+- Deleted resume-tailor plugin from this repo. Why? -> Migrating to gh repo [`carriegale2710/resume-tailor`](https://github.com/carriegale2710/resume-tailor) as single source of truth to prevent version drift. Migrate: `/plugin install resume@skills-library` no longer works. Clone `resume-tailor` and open it in Claude Code; its skills load from `.claude/skills/` and are invoked by bare name (`cover-letter`), with no plugin install and no namespace. Setup steps: see that repo's `AGENTS.md`. Move your data by hand; old files are not deleted. `resume/master-resume.md` goes to `master/master-resume.md`; `resume/stories.md` goes to `master/stories.md` (created on first write-back); `applications/tracker.md` (or an old CSV) becomes `applications/tracker.csv` with the new header (copy `applications-example/tracker.csv`): `Company`/`Role`/`Applied`/`Closing` go to `company`/`role`/`date_applied`/`closing_date`; `Folder` goes to `id` and `version_folder` (`id` must equal the folder name, or `scripts/set-status.sh` finds no row); `Method`, `Follow up` and `Notes` go to `notes`. Status: `drafting` to `pending`; `applied` to `exported` with `date_applied` set; `interview`, `offer` and `rejected` also go to `outcome` with status `exported`; `withdrawn` to `exported` with a note. Copy each existing `applications/<company>-<role>/` folder into the clone's `applications/` under the same name. Before copying `master-resume.md`, replace the real Contact values with the `${RESUME_*}` and `${*_URL}` placeholders listed in the `resume-tailor` `AGENTS.md`; put the real values in its gitignored `.env`.
 
 ## [0.3.0] - 2026-12-06
 
@@ -37,6 +46,7 @@
 - `resume`: removed handoff to nonexistent `verify-claims` ([#28](https://github.com/carriegale2710/skills-library/pull/28)).
 
 ## 2026-12-04
+
 - [x] 7 skills link to `../../CONNECTORS.md`, which does not exist (deploy-checklist, incident-response, architecture x2, standup, accessibility-review, design-critique). Add the file or drop the line
 - [x] README links to nonexistent `global/`, workflows/README glossary link has one `../` too many, AGENTS.md links `README` without `.md`
 - [x] handoff's writing-for-agents.md links to nonexistent `write-a-skill`. Point it at system-builder
@@ -44,5 +54,6 @@
 - [x] Fix missing link targets: frontend-copywriting.md (frontend-design), template.sh (wizard), example files in claude-automation-recommender's skills-reference.md
 
 ## 2026-12-03
+
 - [x] Add a hook for automatically moving a completed task in TODO.md to CHANGELOG.md with date
 - [x] Delete duplicated skills from resume plugin
