@@ -29,7 +29,7 @@ url=$(gh project view "$num" --owner "$owner" --format json --jq .url) || hint
 if gh project link "$num" --owner "$owner" --repo "$name"; then
   echo "Linked #$num to $repo."
 else
-  echo "Link failed (it may already be linked). Check $url/settings/linked-repositories" >&2
+  echo "Link failed (it may already be linked). Check the board settings at $url" >&2
 fi
 
 fields=$(gh project field-list "$num" --owner "$owner" --format json --jq '.fields[].name') || hint
