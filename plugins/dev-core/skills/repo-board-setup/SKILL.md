@@ -12,7 +12,7 @@ Template project #21 (`carriegale2710`) is the source of truth for Status column
 1. Confirm the repo (`owner/repo`) and the board title (default: repo name).
 2. Run `scripts/setup-board.sh <owner/repo> [title]` from this skill's folder. It skips the copy if a board with that title already exists, links the board to the repo, warns if Status, Priority or Size is missing, and prints the board URL.
 3. Tell the user the one manual step the script prints: turn on the Auto-add workflow (GitHub has no API for it, and copies drop it).
-4. Existing open issues: auto-add only catches new or updated items. To add the rest, ask first, then run `gh issue list -R <owner/repo> --state open --json url --jq '.[].url' | xargs -n1 gh project item-add <number> --owner <owner> --url`.
+4. Existing open issues: auto-add only catches new or updated items. To add the rest, ask first, then run `gh issue list -R <owner/repo> --state open --limit 10000 --json url --jq '.[].url' | xargs -n1 gh project item-add <number> --owner <owner> --url`.
 
 ## Rules
 

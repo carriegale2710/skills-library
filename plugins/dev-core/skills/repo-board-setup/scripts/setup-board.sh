@@ -6,22 +6,23 @@
 set -eu
 
 repo=${1:?usage: setup-board.sh <owner/repo> [board title]}
-case $repo in */*) ;; *) echo "repo must be owner/repo" >&2; exit 1 ;; esac
 owner=${repo%%/*}
 name=${repo#*/}
+case $owner/$name in */*/*|/*|*/) echo "repo must be owner/repo" >&2; exit 1 ;; esac
+[ "$owner" != "$repo" ] || { echo "repo must be owner/repo" >&2; exit 1; }
 title=${2:-$name}
 t_owner=${TEMPLATE_OWNER:-carriegale2710}
 t_num=${TEMPLATE_NUMBER:-21}
 
 hint() { echo "gh failed. If it says the token lacks scopes, run: gh auth refresh -s project" >&2; exit 1; }
 
-list=$(gh project list --owner "$owner" --limit 200 --format json --jq '.projects[] | "\(.number)\t\(.title)"') || hint
-num=$(printf '%s\n' "$list" | awk -F '\t' -v t="$title" '$2 == t { print $1; exit }')
+list=$(gh project list --owner "$owner" --limit 10000 --format json --jq '.projects[] | "\(.number)\t\(.title)"') || hint
+num=$(printf '%s\n' "$list" | t=$title awk -F '\t' '$2 == ENVIRON["t"] { print $1; exit }')
 if [ -n "$num" ]; then
-  echo "Board \"$title\" already exists (#$num). Skipping copy."
+  printf 'Board "%s" already exists (#%s). Skipping copy.\n' "$title" "$num"
 else
   num=$(gh project copy "$t_num" --source-owner "$t_owner" --target-owner "$owner" --title "$title" --format json --jq .number) || hint
-  echo "Copied template #$t_num to \"$title\" (#$num)."
+  printf 'Copied template #%s to "%s" (#%s).\n' "$t_num" "$title" "$num"
 fi
 
 url=$(gh project view "$num" --owner "$owner" --format json --jq .url) || hint
