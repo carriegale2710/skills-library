@@ -29,13 +29,10 @@ fi
 
 url=$(gh project view "$num" --owner "$owner" --format json --jq .url) || hint
 
-if gh project link "$num" --owner "$owner" --repo "$name"; then
-  echo "Linked #$num to $repo."
-else
-  echo "Link failed (it may already be linked). Check the board settings at $url" >&2
-fi
+gh project link "$num" --owner "$owner" --repo "$name" || { echo "Link to $repo failed. Board: $url" >&2; exit 1; }
+echo "Linked #$num to $repo."
 
-fields=$(gh project field-list "$num" --owner "$owner" --format json --jq '.fields[].name') || hint
+fields=$(gh project field-list "$num" --owner "$owner" --limit 100 --format json --jq '.fields[].name') || hint
 for f in Status Priority Size; do
   printf '%s\n' "$fields" | grep -qx "$f" || echo "Warning: field \"$f\" missing. Check template #$t_num." >&2
 done
