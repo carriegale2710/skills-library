@@ -16,10 +16,12 @@ t_num=${TEMPLATE_NUMBER:-21}
 
 hint() { echo "gh failed. If it says the token lacks scopes, run: gh auth refresh -s project" >&2; exit 1; }
 
-list=$(gh project list --owner "$owner" --limit 10000 --format json --jq '.projects[] | "\(.number)\t\(.title)"') || hint
-num=$(printf '%s\n' "$list" | t=$title awk -F '\t' '$2 == ENVIRON["t"] { print $1; exit }')
+list=$(gh project list --owner "$owner" --closed --limit 10000 --format json --jq '.projects[] | "\(.number)\t\(.title)\t\(.closed)"') || hint
+match=$(printf '%s\n' "$list" | t=$title awk -F '\t' '$2 == ENVIRON["t"] { print $1 " " $3; exit }')
+num=${match%% *}
 if [ -n "$num" ]; then
   printf 'Board "%s" already exists (#%s). Skipping copy.\n' "$title" "$num"
+  [ "${match#* }" = true ] && echo "Warning: board #$num is closed. Reopen it in its settings." >&2
 else
   num=$(gh project copy "$t_num" --source-owner "$t_owner" --target-owner "$owner" --title "$title" --format json --jq .number) || hint
   printf 'Copied template #%s to "%s" (#%s).\n' "$t_num" "$title" "$num"
