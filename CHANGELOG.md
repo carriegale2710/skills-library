@@ -12,6 +12,7 @@
 
 ### Added
 
+- `dev-core`: `repo-board-setup` skill and `setup-board.sh` copy GitHub board template #21 for a repo, link it, and check the Status, Priority and Size fields.
 - `resume` plugin 1.5.0: new skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
 
 ### Changed
