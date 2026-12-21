@@ -17,7 +17,7 @@ t_num=${TEMPLATE_NUMBER:-21}
 hint() { echo "gh failed. If it says the token lacks scopes, run: gh auth refresh -s project" >&2; exit 1; }
 
 list=$(gh project list --owner "$owner" --closed --limit 10000 --format json --jq '.projects[] | "\(.number)\t\(.title)\t\(.closed)"') || hint
-match=$(printf '%s\n' "$list" | t=$title awk -F '\t' '$2 == ENVIRON["t"] { print $1 " " $3; exit }')
+match=$(printf '%s\n' "$list" | t=$title awk -F '\t' '("x" $2) == ("x" ENVIRON["t"]) { print $1 " " $3; exit }')
 num=${match%% *}
 if [ -n "$num" ]; then
   printf 'Board "%s" already exists (#%s). Skipping copy.\n' "$title" "$num"
